@@ -1,0 +1,213 @@
+{
+  "dataset": {
+    "ratings": 5976479,
+    "users": 53424,
+    "books": 10000
+  },
+  "protocol": {
+    "k": 10,
+    "test_users": 4997,
+    "validation_users": 1999,
+    "hidden_share": 0.2,
+    "liked": "4-5 stars",
+    "cold_books": 1000,
+    "cold_test_users": 4976,
+    "seed": 42
+  },
+  "chosen": {
+    "tfidf_knn": {
+      "k": 5,
+      "power": 1.0,
+      "weights": "liked"
+    },
+    "embedding_knn": {
+      "k": 5,
+      "power": 3.0,
+      "weights": "liked"
+    },
+    "als": {
+      "factors": 128,
+      "regularization": 0.01,
+      "alpha": 5.0
+    },
+    "hybrid": {
+      "content": "embedding",
+      "content_weight": 0.1
+    },
+    "cold_hybrid": {
+      "content": "tfidf",
+      "content_weight": 0.3
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+  },
+  "warm": {
+    "popularity": {
+      "recall@10": 0.0739,
+      "ndcg@10": 0.0892,
+      "ndcg@10_ci95": [
+        0.0857,
+        0.0933
+      ],
+      "coverage": 0.0037
+    },
+    "tfidf": {
+      "recall@10": 0.1501,
+      "ndcg@10": 0.1601,
+      "ndcg@10_ci95": [
+        0.1553,
+        0.1653
+      ],
+      "coverage": 0.5013
+    },
+    "embedding": {
+      "recall@10": 0.1624,
+      "ndcg@10": 0.1738,
+      "ndcg@10_ci95": [
+        0.1688,
+        0.1787
+      ],
+      "coverage": 0.444
+    },
+    "als": {
+      "recall@10": 0.2864,
+      "ndcg@10": 0.3199,
+      "ndcg@10_ci95": [
+        0.3144,
+        0.3264
+      ],
+      "coverage": 0.2159
+    },
+    "hybrid": {
+      "recall@10": 0.3012,
+      "ndcg@10": 0.338,
+      "ndcg@10_ci95": [
+        0.3321,
+        0.3444
+      ],
+      "coverage": 0.2425
+    }
+  },
+  "cold": {
+    "random": {
+      "recall@10": 0.0103,
+      "ndcg@10": 0.009,
+      "ndcg@10_ci95": [
+        0.008,
+        0.01
+      ],
+      "coverage": 1.0
+    },
+    "popularity": {
+      "recall@10": 0.0103,
+      "ndcg@10": 0.009,
+      "ndcg@10_ci95": [
+        0.008,
+        0.01
+      ],
+      "coverage": 1.0
+    },
+    "als": {
+      "recall@10": 0.0103,
+      "ndcg@10": 0.009,
+      "ndcg@10_ci95": [
+        0.008,
+        0.01
+      ],
+      "coverage": 1.0
+    },
+    "tfidf": {
+      "recall@10": 0.2866,
+      "ndcg@10": 0.3131,
+      "ndcg@10_ci95": [
+        0.3068,
+        0.3195
+      ],
+      "coverage": 0.942
+    },
+    "embedding": {
+      "recall@10": 0.2837,
+      "ndcg@10": 0.2973,
+      "ndcg@10_ci95": [
+        0.2908,
+        0.3034
+      ],
+      "coverage": 0.951
+    },
+    "als_bridge": {
+      "recall@10": 0.23,
+      "ndcg@10": 0.2311,
+      "ndcg@10_ci95": [
+        0.225,
+        0.2366
+      ],
+      "coverage": 0.946
+    },
+    "hybrid": {
+      "recall@10": 0.3088,
+      "ndcg@10": 0.328,
+      "ndcg@10_ci95": [
+        0.3214,
+        0.3347
+      ],
+      "coverage": 0.957
+    }
+  },
+  "comparisons": {
+    "warm_hybrid_minus_als_ndcg": {
+      "mean": 0.0181,
+      "ci95": [
+        0.0162,
+        0.0198
+      ]
+    },
+    "warm_embedding_minus_tfidf_ndcg": {
+      "mean": 0.0137,
+      "ci95": [
+        0.01,
+        0.0177
+      ]
+    },
+    "cold_embedding_minus_tfidf_ndcg": {
+      "mean": -0.0158,
+      "ci95": [
+        -0.0203,
+        -0.0107
+      ]
+    },
+    "cold_hybrid_minus_best_content_ndcg": {
+      "mean": 0.0149,
+      "ci95": [
+        0.0122,
+        0.0177
+      ]
+    }
+  },
+  "runtime_seconds": 397.9,
+  "ablations": {
+    "warm_embedding_centroid": {
+      "recall@10": 0.0343,
+      "ndcg@10": 0.0379,
+      "ndcg@10_ci95": [
+        0.0354,
+        0.0405
+      ],
+      "coverage": 0.1513
+    },
+    "cold_als_ties_broken_by_book_id": {
+      "recall@10": 0.1776,
+      "ndcg@10": 0.1791,
+      "ndcg@10_ci95": [
+        0.1741,
+        0.1839
+      ],
+      "coverage": 0.01
+    }
+  },
+  "data_quality": {
+    "descriptions_quarantined": 171,
+    "descriptions_missing": 57,
+    "descriptions_with_glued_sentences_fixed": 5075,
+    "book_tags_nonpositive_counts": 6,
+    "book_tags_duplicate_pairs": 8
+  }
+}

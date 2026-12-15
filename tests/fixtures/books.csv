@@ -1,0 +1,9 @@
+book_id,goodreads_book_id,best_book_id,work_id,books_count,isbn,isbn13,authors,original_publication_year,original_title,title,language_code,average_rating,ratings_count,work_ratings_count,work_text_reviews_count,ratings_1,ratings_2,ratings_3,ratings_4,ratings_5,image_url,small_image_url
+1,101,101,1001,10,x,1,Frank Herbert,1965,Dune,Dune (Dune Chronicles #1),eng,4.2,900,900,10,1,1,1,1,1,u,u
+2,102,102,1002,10,x,1,Frank Herbert,1969,Dune Messiah,Dune Messiah (Dune Chronicles #2),eng,3.9,500,500,10,1,1,1,1,1,u,u
+3,103,103,1003,10,x,1,John Grisham,1991,The Firm,The Firm,eng,4.0,800,800,10,1,1,1,1,1,u,u
+4,104,104,1004,10,x,1,"Agatha Christie",1934,Murder on the Orient Express,Murder on the Orient Express,eng,4.2,700,700,10,1,1,1,1,1,u,u
+5,105,105,1005,10,x,1,"Andre Dubus III",1999,House of Sand and Fog,House of Sand and Fog,eng,3.8,300,300,10,1,1,1,1,1,u,u
+6,106,106,1006,10,x,1,Andy Weir,2011,The Martian,The Martian,,4.4,950,950,10,1,1,1,1,1,u,u
+7,107,107,1007,10,x,1,"أحمد مراد",2012,الفيل الأزرق,الفيل الأزرق,ara,4.1,100,100,10,1,1,1,1,1,u,u
+8,108,108,1008,10,x,1,"Mary Roach, Someone Else",2003,Stiff,Stiff,eng,4.0,200,200,10,1,1,1,1,1,u,u
