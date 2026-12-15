@@ -1,0 +1,44 @@
+[project]
+name = "bookscout"
+version = "2.0.0"
+description = "Semantic book search and recommendations, built as a tested pipeline on goodbooks-10k"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=1.4",
+    "pandas>=2.2",
+    "pyarrow>=17",
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "implicit>=0.7.2",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+embed = ["sentence-transformers>=3.0"]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.6"]
+
+[project.scripts]
+bookscout = "bookscout.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+bookscout = ["sql/*.sql"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
